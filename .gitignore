@@ -1,5 +1,69 @@
-.env
-venv/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+env/
+lid-env/
+.venv/
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+token.json
+
+# Jupyter
 .ipynb_checkpoints/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+.streamlit/secrets.toml
+
+# Datasets and collected comments
+data/*
+!data/README.md
+
+# Ignore experimental models, retain only the V2 inference adapter
+models/*
+!models/muril_lora_v2/
+models/muril_lora_v2/*
+!models/muril_lora_v2/final/
+models/muril_lora_v2/final/*
+!models/muril_lora_v2/final/README.md
+!models/muril_lora_v2/final/adapter_config.json
+!models/muril_lora_v2/final/adapter_model.safetensors
+!models/muril_lora_v2/final/tokenizer.json
+!models/muril_lora_v2/final/tokenizer_config.json
+
+# Reports: retain evaluation summaries, not individual test predictions
+reports/*
+!reports/muril_lora_v2/
+reports/muril_lora_v2/*
+!reports/muril_lora_v2/test_metrics.json
+!reports/muril_lora_v2/classification_report.txt
+!reports/muril_lora_v2/confusion_matrix.csv
+!reports/muril_lora_v2/confusion_matrix.txt
+!reports/muril_lora_v2/language_metrics.json
+
+# Local test files and generated predictions
+input.csv
+input_test.csv
+output_*.csv
